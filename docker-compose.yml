@@ -1,0 +1,10 @@
+services:
+  site:
+    build: .
+    ports:
+      # host:container - visiting localhost:8080 on your machine reaches port 80 inside the container
+      - "8080:80"
+    volumes:
+      # Mount the site folder so edits on your machine show up on refresh, with no rebuild.
+      # ":ro" = read-only, the container can't change your files.
+      - ./public:/usr/share/nginx/html:ro
